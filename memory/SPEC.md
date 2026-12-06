@@ -25,3 +25,13 @@ GET /roles · GET/PUT /me/profile · POST /me/reports · GET /me/reports/latest 
 
 ## Frontend
 `lib/proofpath/queries.ts` = TanStack Query hooks; `types.ts` mirrors `backend/models/proofpath.py`. Progress & Dashboard use the latest roadmap; Roadmap page can reopen older saved roadmaps.
+
+## Startup Interview Prep (`/interview`, `/interview/q/:id`)
+Source: two uploaded PDFs — A "Company-Specific Interview Insights" (candidate-reported) and B "Startup Internships Guide" (companies, requirements, role-level questions). Data lives in `backend/data/interview_companies.py` + `interview_questions.py`, re-synced into Mongo (`interview_companies`, `interview_questions`) on every startup.
+- 24 companies (no salary/stipend fields). `website` = official homepage added by ProofPath (not in PDFs), verified by page title; `None` = unverified (Qurovo, Ayur AI, Crystal Claire, Flitzoom, KIT Intellect/PopPop) → UI shows "Homepage not verified" + LinkedIn/Wellfound search links. Solera has process only, no questions.
+- 64 questions, `source_type`: **reported** (17, company-specific, PDF A wording), **guide** (24, PDF B role-level, linked to guide target companies, never shown as company-reported), **practice** (23, ProofPath-written MCQs/coding/assignments, no company link). `pdf_hint` = hint taken from PDF; all other hints/solutions/tests/sample I/O are ProofPath suggestions, labelled "Suggested solution — not an official answer". Guide/practice difficulty is ProofPath-estimated (`difficulty_source`).
+- Coding questions (8) run in a browser Web Worker (`frontend/src/lib/proofpath/runTests.ts`, 4s timeout); every suggested solution passes all its tests, every starter passes none.
+- Progress: `interview_progress` (user_id+question_id unique): status attempted|completed, answer, mcq_choice, last_result, attempts. Completing logs a Dashboard activity.
+- API (auth required): GET /interview/companies · GET /interview/questions · GET /interview/questions/{id} · PUT /interview/questions/{id}/progress · GET /interview/stats · GET /interview/recommended
+- Recommended For You (rule-based, read-only use of profile + latest report for current role): only questions for the profile role; +4 high-priority gap skill, +3 medium, +1 strength; difficulty fit (none/beginner→Easy, intermediate→Medium, advanced→Hard) +3; reported +1; excludes completed; 8 weak-first + up to 2 strength picks; fullstack alternates frontend/backend picks.
+- UI tabs (URL `?tab=recommended|companies|questions|progress` + filters company/role/topic/difficulty/source).

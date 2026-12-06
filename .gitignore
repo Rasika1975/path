@@ -86,3 +86,7 @@ android-sdk/
 
 # overlay black-box crash/user-report dumps — session data, never history
 **/.emergent/recordings/
+# Environment variables - never commit secrets
+.env
+.env.*
+!.env.example

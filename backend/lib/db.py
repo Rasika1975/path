@@ -32,6 +32,9 @@ INDEXES: dict[str, list[IndexModel]] = {
     "task_progress": [
         IndexModel([("user_id", ASCENDING), ("roadmap_id", ASCENDING), ("task_id", ASCENDING)], name="user_roadmap_task", unique=True),
     ],
+    "interview_companies": [IndexModel([("id", ASCENDING)], name="id", unique=True)],
+    "interview_questions": [IndexModel([("id", ASCENDING)], name="id", unique=True), IndexModel([("role_ids", ASCENDING)], name="role_ids")],
+    "interview_progress": [IndexModel([("user_id", ASCENDING), ("question_id", ASCENDING)], name="user_question", unique=True)],
     "activities": [IndexModel([("user_id", ASCENDING), ("at", DESCENDING)], name="user_at")],
 }
 

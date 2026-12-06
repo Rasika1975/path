@@ -10,6 +10,8 @@ import SkillAnalyzer from "@/pages/SkillAnalyzer";
 import Roadmap from "@/pages/Roadmap";
 import Progress from "@/pages/Progress";
 import { SignInPage, SignUpPage } from "@/pages/AuthPages";
+import InterviewPrep from "@/pages/InterviewPrep";
+import InterviewQuestion from "@/pages/InterviewQuestion";
 
 // One <Route> per page in src/pages; BrowserRouter already wraps this in main.tsx.
 export default function App() {
@@ -27,6 +29,8 @@ export default function App() {
               <Route path="/skill-analyzer" element={<SkillAnalyzer />} />
               <Route path="/roadmap" element={<Roadmap />} />
               <Route path="/progress" element={<Progress />} />
+              <Route path="/interview" element={<InterviewPrep />} />
+              <Route path="/interview/q/:id" element={<InterviewQuestion />} />
             </Route>
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />

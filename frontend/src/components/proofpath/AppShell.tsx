@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
-import { LayoutDashboard, Map, Menu, Radar, TrendingUp, UserRound, ArrowLeft } from "lucide-react";
+import { LayoutDashboard, Map, Menu, Radar, TrendingUp, UserRound, ArrowLeft, Code2 } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { UserButton } from "@clerk/react";
 import { BrandMark } from "@/components/proofpath/shared";
@@ -13,6 +13,7 @@ const NAV = [
   { to: "/skill-analyzer", label: "Skill Analyzer", icon: Radar, id: "skill-analyzer" },
   { to: "/roadmap", label: "Learning Roadmap", icon: Map, id: "roadmap" },
   { to: "/progress", label: "My Progress", icon: TrendingUp, id: "progress" },
+  { to: "/interview", label: "Interview Prep", icon: Code2, id: "interview" },
 ];
 
 function NavItems({ full, onNavigate, prefix }: { full: boolean; onNavigate?: () => void; prefix: string }) {

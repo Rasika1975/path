@@ -24,6 +24,7 @@ except ModuleNotFoundError:  # launched from inside backend/ as `server`
     from clerk_auth import clerk_router, require_user  # noqa: F401
 
 from routers.proofpath import router as proofpath_router, seed_rubrics
+from routers.interview import router as interview_router, seed_interview
 
 
 # Startup runs before the yield, shutdown after it. Add your own setup/teardown here.
@@ -31,6 +32,7 @@ from routers.proofpath import router as proofpath_router, seed_rubrics
 async def lifespan(app: FastAPI):
     app.state.index_task = asyncio.create_task(ensure_indexes())  # background: a big index build must not block boot
     await seed_rubrics()  # inserts missing role rubrics only; edits in MongoDB are kept
+    await seed_interview()  # PDF-derived companies & questions
     yield
     app.state.index_task.cancel()  # stop a build still running before its client closes
     with suppress(asyncio.CancelledError):
@@ -72,6 +74,7 @@ async def get_status_checks():
     return [StatusCheck(**status_check) for status_check in status_checks]
 
 api_router.include_router(proofpath_router)
+api_router.include_router(interview_router)
 
 # Include the router in the main app
 app.include_router(clerk_router)  # /api/clerk/config and /api/__clerk/*
