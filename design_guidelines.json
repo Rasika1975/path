@@ -1,0 +1,241 @@
+{
+  "theme": "light",
+  "app_type": "saas_app",
+  "archetype": "swiss_and_high_contrast_edtech",
+  "fonts": {
+    "heading": "Plus Jakarta Sans",
+    "body": "Plus Jakarta Sans",
+    "mono": "JetBrains Mono",
+    "import_statement": "@import \"@fontsource-variable/plus-jakarta-sans\";\n@import \"@fontsource-variable/jetbrains-mono\";"
+  },
+  "typography": {
+    "scale_px": {
+      "display": 52,
+      "h1": 40,
+      "h2": 30,
+      "h3": 22,
+      "h4": 18,
+      "body": 15,
+      "caption": 13
+    },
+    "font_weights": {
+      "light": 300,
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700,
+      "extrabold": 800
+    },
+    "letter_spacing": {
+      "headings": "-0.025em",
+      "labels": "0.06em",
+      "body": "0.01em"
+    }
+  },
+  "colors": {
+    "primary_navy": "#0B192C",
+    "deep_slate": "#1E3E62",
+    "accent_blue": "#2563EB",
+    "accent_purple": "#7C3AED",
+    "accent_teal": "#0D9488",
+    "accent_amber": "#D97706",
+    "accent_emerald": "#059669",
+    "accent": "#2563EB",
+    "on_accent": "#FFFFFF",
+    "surfaces": [
+      {
+        "name": "page",
+        "kind": "solid",
+        "bg": "#F8FAFC",
+        "on_bg": "#0F172A",
+        "on_bg_muted": "#475569",
+        "roles": {
+          "link": "#2563EB",
+          "error": "#DC2626",
+          "success": "#059669",
+          "warning": "#D97706"
+        }
+      },
+      {
+        "name": "card",
+        "kind": "solid",
+        "bg": "#FFFFFF",
+        "on_bg": "#0F172A",
+        "on_bg_muted": "#64748B",
+        "border": "#E2E8F0",
+        "roles": {
+          "link": "#1D4ED8",
+          "badge_bg": "#EFF6FF",
+          "badge_text": "#1E40AF"
+        }
+      },
+      {
+        "name": "sidebar",
+        "kind": "solid",
+        "bg": "#0B192C",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#94A3B8",
+        "active_bg": "#1E3E62",
+        "active_border": "#38BDF8",
+        "roles": {
+          "active_text": "#FFFFFF",
+          "badge": "#38BDF8"
+        }
+      },
+      {
+        "name": "hero_banner",
+        "kind": "solid",
+        "bg": "#0F172A",
+        "on_bg": "#F8FAFC",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "pill_bg": "#1E293B",
+          "pill_text": "#38BDF8",
+          "cta_accent": "#2563EB"
+        }
+      },
+      {
+        "name": "demo_notice_banner",
+        "kind": "solid",
+        "bg": "#EFF6FF",
+        "on_bg": "#1E3A8A",
+        "on_bg_muted": "#3B82F6",
+        "border": "#BFDBFE"
+      }
+    ]
+  },
+  "entry_surfaces": {
+    "/": "landing page — proofpath hero with tagline, problem vs proofpath solution comparison, feature cards, and direct get started cta",
+    "/dashboard": "compact sidebar shell — welcome hero banner, target role badge, 4 key readiness metric cards, skill development progress summary, quick action cards",
+    "/profile": "student career profile form — target role selector, 7 technical skill proficiency level cards, daily study hours slider, and save confirmation",
+    "/skill-gap": "skill gap analyzer — analyze trigger with rule-based evaluation, radar chart of current vs required benchmarks, strengths vs gaps chips, and priority action list",
+    "/roadmap": "4-week structured roadmap — weekly milestones, daily subtasks with checkboxes, estimated study time, practical exercises, and progress tracker",
+    "/progress": "learning progress dashboard — completed vs pending task statistics, weekly velocity bar chart, roadmap completion percentage, and empty state fallbacks"
+  },
+  "layout_and_navigation": {
+    "sidebar": {
+      "width_expanded": "w-64",
+      "width_compact": "w-20 md:w-64",
+      "background": "bg-[#0B192C]",
+      "items": [
+        {"name": "Dashboard", "path": "/dashboard", "icon": "LayoutDashboard"},
+        {"name": "My Profile", "path": "/profile", "icon": "UserCheck"},
+        {"name": "Skill Analyzer", "path": "/skill-gap", "icon": "Radar"},
+        {"name": "Learning Roadmap", "path": "/roadmap", "icon": "Milestone"},
+        {"name": "My Progress", "path": "/progress", "icon": "TrendingUp"}
+      ],
+      "footer_badge": "ProofPath v1.0 • Demo Ready"
+    },
+    "header": {
+      "height": "h-16",
+      "background": "bg-white/90 backdrop-blur-md border-b border-slate-200",
+      "elements": ["Brand Logo + Tagline Pill", "Target Role Display (Frontend Developer Intern)", "Profile Quick Avatar", "Back to Landing Link"]
+    }
+  },
+  "component_specs": {
+    "skill_gap_analyzer": {
+      "role": "Frontend Developer Intern",
+      "required_skills": [
+        {"name": "HTML", "required_level": "Advanced", "weight": 85},
+        {"name": "CSS", "required_level": "Advanced", "weight": 85},
+        {"name": "JavaScript", "required_level": "Advanced", "weight": 90},
+        {"name": "React", "required_level": "Intermediate", "weight": 80},
+        {"name": "Responsive Design", "required_level": "Intermediate", "weight": 80},
+        {"name": "REST APIs", "required_level": "Intermediate", "weight": 75},
+        {"name": "Git/GitHub", "required_level": "Intermediate", "weight": 75}
+      ],
+      "proficiency_scale": {
+        "No Experience": 0,
+        "Beginner": 35,
+        "Intermediate": 70,
+        "Advanced": 100
+      },
+      "charts": ["RadarChart (Current vs Target)", "BarChart (Skill Gap Delta)"],
+      "demo_disclaimer": "⚡ Demo Rule-Based Analysis Engine — Not actual generative AI. Calibrated for standard Frontend Intern competencies."
+    },
+    "roadmap": {
+      "weeks_count": 4,
+      "weeks": [
+        {
+          "week_number": 1,
+          "title": "Modern JavaScript & DOM Mastery",
+          "objective": "Bridge ES6+ syntax gaps, asynchronous JS (Promises/Async-Await), and event-driven DOM interactions.",
+          "estimated_hours": "14 hrs",
+          "tasks": [
+            {"id": "w1_t1", "title": "ES6+ Array Methods deep-dive (map, filter, reduce)", "time": "2.5h", "exercise": "Re-implement lodash utilities in pure JS"},
+            {"id": "w1_t2", "title": "Async/Await & Fetch API error boundaries", "time": "3.0h", "exercise": "Build weather data consumer with retry logic"},
+            {"id": "w1_t3", "title": "DOM event delegation & keyboard accessibility", "time": "3.5h", "exercise": "Accessible modal dialog without libraries"},
+            {"id": "w1_t4", "title": "Git Feature Branching & Pull Request workflow", "time": "2.0h", "exercise": "Submit interactive PR on GitHub with markdown notes"}
+          ]
+        },
+        {
+          "week_number": 2,
+          "title": "React Core & Component Architecture",
+          "objective": "Master unidirectional data flow, custom hooks, and state management fundamentals.",
+          "estimated_hours": "16 hrs",
+          "tasks": [
+            {"id": "w2_t1", "title": "Component lifecycle & useEffect dependency hygiene", "time": "3.5h", "exercise": "Debounced live search input component"},
+            {"id": "w2_t2", "title": "Custom hook creation for data fetching & localStorage", "time": "4.0h", "exercise": "useLocalStorage and useFetch hook suite"},
+            {"id": "w2_t3", "title": "Compound components with Context API", "time": "4.5h", "exercise": "Accordion and Tab system using React Context"},
+            {"id": "w2_t4", "title": "Tailwind CSS v4 tokenized styling & dark mode", "time": "4.0h", "exercise": "Themed dashboard widget card library"}
+          ]
+        },
+        {
+          "week_number": 3,
+          "title": "API Integration & Real-World State",
+          "objective": "Handle RESTful APIs, optimistic UI updates, loading/error states, and schema validations.",
+          "estimated_hours": "15 hrs",
+          "tasks": [
+            {"id": "w3_t1", "title": "REST API pagination & infinite scroll integration", "time": "4.0h", "exercise": "GitHub Repo Explorer with search & pagination"},
+            {"id": "w3_t2", "title": "Client-side form validation with Zod schemas", "time": "3.5h", "exercise": "Multi-step job application form with instant validation"},
+            {"id": "w3_t3", "title": "Optimistic UI mutations and toast feedback", "time": "3.5h", "exercise": "Task kanban with instant drag/toggle response"},
+            {"id": "w3_t4", "title": "Browser storage persistence & state hydration", "time": "4.0h", "exercise": "Offline-ready bookmark manager with sync status"}
+          ]
+        },
+        {
+          "week_number": 4,
+          "title": "Portfolio Proof Project & Interview Prep",
+          "objective": "Build and deploy an interactive production-grade portfolio project with clean README and live demo.",
+          "estimated_hours": "18 hrs",
+          "tasks": [
+            {"id": "w4_t1", "title": "Project Scaffold: Architecture, routing, and clean design system", "time": "4.5h", "exercise": "Deploy ProofPath live on Vercel/Netlify"},
+            {"id": "w4_t2", "title": "Lighthouse performance & accessibility audit (Score > 90)", "time": "4.0h", "exercise": "Eliminate layout shifts and add aria-labels"},
+            {"id": "w4_t3", "title": "Comprehensive README with architecture diagrams and demo credentials", "time": "3.5h", "exercise": "Publish GitHub repository with verified badges"},
+            {"id": "w4_t4", "title": "Frontend Intern Mock Interview questions & code walkthrough", "time": "6.0h", "exercise": "Record 3-min video walkthrough explaining key technical decisions"}
+          ]
+        }
+      ]
+    }
+  },
+  "motion": {
+    "philosophy": "subtle_clean_snappy",
+    "duration": "0.15s",
+    "hover_transform": "transition-all duration-150 ease-out hover:-translate-y-0.5 hover:shadow-md",
+    "disallowed": "No complex full-screen WebGL, heavy parallax or bouncing animations as requested in user choices."
+  },
+  "accessibility": {
+    "wcag_level": "AA",
+    "min_touch_target": "44px",
+    "focus_states": "focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2",
+    "data_testids": "All interactive buttons, inputs, tabs, checkboxes and charts must have kebab-case data-testid tags (e.g. data-testid='analyze-skills-btn', data-testid='task-checkbox-w1_t1')"
+  },
+  "media": {
+    "image_urls": [
+      {
+        "url": "https://images.unsplash.com/photo-1534665482403-a909d0d97c67?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTF8MHwxfHNlYXJjaHwzfHxzdHVkZW50JTIwbGVhcm5pbmclMjBjb2RpbmclMjBsYXB0b3B8ZW58MHx8fHwxNzk2NTQwNTQzfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Student developer coding on laptop, suitable for Landing page hero / proof showcase",
+        "category": "hero_illustration"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Use localStorage for all persistence with default demo seed data for Frontend Developer Intern profile.",
+    "Ensure default profile is seeded with realistic skills (e.g. HTML: Intermediate, CSS: Intermediate, JavaScript: Beginner, React: Beginner, Responsive Design: Beginner, REST APIs: No Experience, Git/GitHub: Beginner, Daily Hours: 3).",
+    "Add '⚡ Demo Analysis / Simulation' badges where AI analysis and recommendations are shown so the user clearly understands it is rule-based.",
+    "In Skill Gap Analyzer, show Recharts RadarChart (Current vs Target) and BarChart (Score delta), plus Strengths, Missing Skills, and Priority Focus Areas.",
+    "In Learning Roadmap, render all 4 weeks with expandable/collapsible accordions or tabbed views, showing duration badges, task checkboxes, and instant progress recalculation.",
+    "In My Progress, provide completion ring chart or progress bars, completed vs pending counters, weekly activity breakdown, and clean empty states when tasks are reset.",
+    "Build the Landing Page with ProofPath branding, tagline 'From Learning Skills to Proving Skills', hero, problem/solution breakdown, features, and 'Launch App / Get Started' direct transition into /dashboard.",
+    "Keep styling crisp with white cards, navy-blue headers/sidebars, blue/purple/teal badges, clean borders (border-slate-200), and tight typography using Plus Jakarta Sans."
+  ]
+}
