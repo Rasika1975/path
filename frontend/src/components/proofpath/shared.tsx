@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { Sparkles } from "lucide-react";
+import { AlertCircle, Sparkles } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -134,4 +134,18 @@ export function BrandMark({ className }: { className?: string }) {
       </svg>
     </span>
   );
+}
+
+export function ErrorNotice({ message, onRetry, testId = "error-notice" }: { message: string; onRetry?: () => void; testId?: string }) {
+  return (
+    <div data-testid={testId} role="alert" className="mb-6 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+      <AlertCircle className="mt-0.5 size-4 shrink-0" />
+      <p className="flex-1">{message}</p>
+      {onRetry && <button type="button" onClick={onRetry} className="font-semibold underline-offset-2 hover:underline" data-testid={`${testId}-retry`}>Retry</button>}
+    </div>
+  );
+}
+
+export function LoadingBlock({ className, testId = "loading-block" }: { className?: string; testId?: string }) {
+  return <div data-testid={testId} className={cn("animate-pulse rounded-2xl border border-slate-200 bg-white", className ?? "h-40")} />;
 }

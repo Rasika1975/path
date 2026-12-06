@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Show } from "@clerk/react";
 import { ArrowRight, BarChart3, CheckCircle2, Compass, Map, Radar, Target, TrendingUp, UserRound, XCircle } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { BrandMark } from "@/components/proofpath/shared";
@@ -36,6 +37,9 @@ export default function Landing() {
           <nav className="flex items-center gap-2 sm:gap-5">
             <a href="#features" className="hidden text-sm font-medium text-slate-300 hover:text-white sm:inline" data-testid="landing-nav-features">Features</a>
             <a href="#how" className="hidden text-sm font-medium text-slate-300 hover:text-white sm:inline" data-testid="landing-nav-how">How it works</a>
+            <Show when="signed-out">
+              <Link to="/sign-in" className="text-sm font-medium text-slate-300 hover:text-white" data-testid="landing-header-sign-in">Sign in</Link>
+            </Show>
             <Link to="/dashboard" className={cn(buttonVariants({ size: "sm" }), "bg-white text-[#0B192C] hover:bg-slate-100")} data-testid="landing-header-open-app">
               Open app
             </Link>
@@ -168,7 +172,7 @@ export default function Landing() {
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 rounded-3xl bg-[#0B192C] p-8 sm:p-12 md:flex-row md:items-center">
           <div>
             <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">Start proving your skills today.</h2>
-            <p className="mt-2 text-slate-400">Create your profile in two minutes — no account needed for this demo stage.</p>
+            <p className="mt-2 text-slate-400">Create your profile in two minutes — sign in with Google to save your progress.</p>
           </div>
           <Link to="/profile" className={cn(buttonVariants({ size: "lg" }), "h-12 px-6")} data-testid="cta-get-started-button">
             Get Started <ArrowRight className="size-4" />

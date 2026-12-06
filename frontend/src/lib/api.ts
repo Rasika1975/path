@@ -18,11 +18,20 @@ export class ApiError extends Error {
 
 type JsonBody = unknown;
 
+// Clerk session token provider, registered by <AuthSync>. Tokens are short-lived and fetched per request.
+let getAuthToken: () => Promise<string | null> = async () => null;
+export function setAuthTokenGetter(fn: () => Promise<string | null>): void {
+  getAuthToken = fn;
+}
+
 async function request<T>(method: string, path: string, body?: JsonBody): Promise<T> {
-  // Auth rides the httpOnly session cookie automatically — never add auth headers here.
+  const headers: Record<string, string> = {};
+  if (body !== undefined) headers["Content-Type"] = "application/json";
+  const token = await getAuthToken().catch(() => null);
+  if (token) headers["Authorization"] = `Bearer ${token}`;
   const res = await fetch(`${BASE}${path}`, {
     method,
-    headers: body === undefined ? undefined : { "Content-Type": "application/json" },
+    headers,
     body: body === undefined ? undefined : JSON.stringify(body),
   });
 

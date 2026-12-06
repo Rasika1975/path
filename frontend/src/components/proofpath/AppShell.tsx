@@ -2,9 +2,9 @@ import { useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { LayoutDashboard, Map, Menu, Radar, TrendingUp, UserRound, ArrowLeft } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { UserButton } from "@clerk/react";
 import { BrandMark } from "@/components/proofpath/shared";
-import { useAppState } from "@/lib/proofpath/store";
-import { TARGET_ROLE } from "@/lib/proofpath/skills";
+import { useProfile } from "@/lib/proofpath/queries";
 import { cn } from "@/lib/utils";
 
 const NAV = [
@@ -60,10 +60,10 @@ function Brand({ full }: { full: boolean }) {
 
 export default function AppShell() {
   const [open, setOpen] = useState(false);
-  const { profile } = useAppState();
+  const { data: profile } = useProfile();
   const location = useLocation();
   const current = NAV.find((n) => location.pathname.startsWith(n.to));
-  const initials = profile?.name.trim().split(/\s+/).map((p) => p[0]).slice(0, 2).join("").toUpperCase() || "ST";
+  const roleName = profile?.target_role_name ?? "Choose your career role";
 
   return (
     <div className="min-h-screen bg-[#F8FAFC]">
@@ -75,8 +75,8 @@ export default function AppShell() {
         </div>
         <div className="hidden rounded-xl border border-white/10 bg-white/5 p-3 lg:block">
           <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-sky-400">Target role</p>
-          <p className="mt-1 text-sm font-medium text-white">{TARGET_ROLE}</p>
-          <p className="mt-2 text-[11px] text-slate-400">ProofPath v1 · Demo stage</p>
+          <p className="mt-1 text-sm font-medium text-white" data-testid="sidebar-target-role">{roleName}</p>
+          <p className="mt-2 text-[11px] text-slate-400">ProofPath v1 · Rule-based engine</p>
         </div>
       </aside>
 
@@ -104,14 +104,14 @@ export default function AppShell() {
           <p className="text-sm font-semibold text-slate-900" data-testid="header-section-title">{current?.label ?? "ProofPath"}</p>
           <div className="ml-auto flex items-center gap-3">
             <span className="hidden rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-xs font-medium text-teal-800 sm:inline-flex" data-testid="header-role-pill">
-              {TARGET_ROLE}
+              {roleName}
             </span>
             <Link to="/" className="hidden items-center gap-1 text-xs font-medium text-slate-500 hover:text-slate-900 lg:inline-flex" data-testid="header-back-to-landing">
               <ArrowLeft className="size-3.5" /> Home
             </Link>
-            <Link to="/profile" className="flex size-9 items-center justify-center rounded-full bg-[#0B192C] text-xs font-bold text-white ring-2 ring-white" data-testid="header-avatar" title="My Profile">
-              {initials}
-            </Link>
+            <div className="flex size-9 items-center justify-center" data-testid="header-user-button">
+              <UserButton />
+            </div>
           </div>
         </header>
         <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">

@@ -18,11 +18,19 @@ load_dotenv(ROOT_DIR / '.env')
 # MongoDB connection
 from lib.db import client, db, ensure_indexes
 
+try:  # launched as `backend.server` (the default)
+    from backend.clerk_auth import clerk_router, require_user  # noqa: F401
+except ModuleNotFoundError:  # launched from inside backend/ as `server`
+    from clerk_auth import clerk_router, require_user  # noqa: F401
+
+from routers.proofpath import router as proofpath_router, seed_rubrics
+
 
 # Startup runs before the yield, shutdown after it. Add your own setup/teardown here.
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     app.state.index_task = asyncio.create_task(ensure_indexes())  # background: a big index build must not block boot
+    await seed_rubrics()  # inserts missing role rubrics only; edits in MongoDB are kept
     yield
     app.state.index_task.cancel()  # stop a build still running before its client closes
     with suppress(asyncio.CancelledError):
@@ -63,7 +71,10 @@ async def get_status_checks():
     status_checks = await db.status_checks.find().to_list(1000)
     return [StatusCheck(**status_check) for status_check in status_checks]
 
+api_router.include_router(proofpath_router)
+
 # Include the router in the main app
+app.include_router(clerk_router)  # /api/clerk/config and /api/__clerk/*
 app.include_router(api_router)
 
 app.add_middleware(

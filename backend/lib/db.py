@@ -11,7 +11,7 @@ from pymongo import ASCENDING, DESCENDING, IndexModel
 load_dotenv(Path(__file__).parent.parent / ".env")
 
 mongo_url = os.environ["MONGO_URL"]
-client = AsyncIOMotorClient(mongo_url)
+client = AsyncIOMotorClient(mongo_url, tz_aware=True)  # datetimes come back as aware UTC
 db = client[os.environ["DB_NAME"]]
 
 logger = logging.getLogger(__name__)
@@ -19,6 +19,20 @@ logger = logging.getLogger(__name__)
 # One entry per collection: every field a route filters, sorts, or dedupes on. Applied by ensure_indexes() at startup.
 INDEXES: dict[str, list[IndexModel]] = {
     "status_checks": [IndexModel([("timestamp", DESCENDING)], name="timestamp_desc")],
+    "students": [IndexModel([("user_id", ASCENDING)], name="user_id", unique=True)],
+    "skill_requirements": [IndexModel([("id", ASCENDING)], name="id", unique=True)],
+    "skill_reports": [
+        IndexModel([("id", ASCENDING)], name="id", unique=True),
+        IndexModel([("user_id", ASCENDING), ("created_at", DESCENDING)], name="user_created"),
+    ],
+    "roadmaps": [
+        IndexModel([("id", ASCENDING)], name="id", unique=True),
+        IndexModel([("user_id", ASCENDING), ("created_at", DESCENDING)], name="user_created"),
+    ],
+    "task_progress": [
+        IndexModel([("user_id", ASCENDING), ("roadmap_id", ASCENDING), ("task_id", ASCENDING)], name="user_roadmap_task", unique=True),
+    ],
+    "activities": [IndexModel([("user_id", ASCENDING), ("at", DESCENDING)], name="user_at")],
 }
 
 
